@@ -1,8 +1,32 @@
 # 粤语AI语音导诊
 
-**更新时间** 2026-11-25
+**更新时间** 2026-11-30
 
 **更新人** 傅昱
+
+## 科室数据集下载（2026-11-30）
+
+已发布 **10 个科室、5,710 条粤语导诊文字及 11,420 个 TTS 合成 WAV**，包含主诉与回复配音。[全部压缩包与校验清单](https://github.com/JocyRose/AI-CantoTriage/releases/tag/untagged-c3d40c5a7251eb704395)。
+
+每科 571 条，按训练集 411 条、验证集 80 条、测试集 80 条划分。每个 ZIP 包含文字、对应音频、划分映射及来源记录；附件采用英文文件名，解压后保留中文科室目录。
+
+| 科室 | 训练集 | 验证集 | 测试集 | 合计 | 文字与音频 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 内科 | 411 | 80 | 80 | 571 | [下载 ZIP](https://github.com/JocyRose/AI-CantoTriage/releases/download/untagged-c3d40c5a7251eb704395/internal-medicine.zip) |
+| 外科 | 411 | 80 | 80 | 571 | [下载 ZIP](https://github.com/JocyRose/AI-CantoTriage/releases/download/untagged-c3d40c5a7251eb704395/surgery.zip) |
+| 肿瘤科 | 411 | 80 | 80 | 571 | [下载 ZIP](https://github.com/JocyRose/AI-CantoTriage/releases/download/untagged-c3d40c5a7251eb704395/oncology.zip) |
+| 康复医学科 | 411 | 80 | 80 | 571 | [下载 ZIP](https://github.com/JocyRose/AI-CantoTriage/releases/download/untagged-c3d40c5a7251eb704395/rehabilitation-medicine.zip) |
+| 儿科 | 411 | 80 | 80 | 571 | [下载 ZIP](https://github.com/JocyRose/AI-CantoTriage/releases/download/untagged-c3d40c5a7251eb704395/pediatrics.zip) |
+| 传染科 | 411 | 80 | 80 | 571 | [下载 ZIP](https://github.com/JocyRose/AI-CantoTriage/releases/download/untagged-c3d40c5a7251eb704395/infectious-diseases.zip) |
+| 辅助检查科 | 411 | 80 | 80 | 571 | [下载 ZIP](https://github.com/JocyRose/AI-CantoTriage/releases/download/untagged-c3d40c5a7251eb704395/auxiliary-examinations.zip) |
+| 中医科 | 411 | 80 | 80 | 571 | [下载 ZIP](https://github.com/JocyRose/AI-CantoTriage/releases/download/untagged-c3d40c5a7251eb704395/traditional-chinese-medicine.zip) |
+| 营养保健科 | 411 | 80 | 80 | 571 | [下载 ZIP](https://github.com/JocyRose/AI-CantoTriage/releases/download/untagged-c3d40c5a7251eb704395/nutrition-and-healthcare.zip) |
+| 整形美容科 | 411 | 80 | 80 | 571 | [下载 ZIP](https://github.com/JocyRose/AI-CantoTriage/releases/download/untagged-c3d40c5a7251eb704395/plastic-and-cosmetic-surgery.zip) |
+| **合计** | **4,110** | **800** | **800** | **5,710** | |
+
+下载后可使用 [SHA256SUMS.txt](https://github.com/JocyRose/AI-CantoTriage/releases/download/untagged-c3d40c5a7251eb704395/SHA256SUMS.txt) 核验文件；[dataset_manifest.json](https://github.com/JocyRose/AI-CantoTriage/releases/download/untagged-c3d40c5a7251eb704395/dataset_manifest.json) 记录科室、文件映射、划分数量、音频数与哈希。上传时已核对全部 ZIP 的完整性、字节数和 SHA256。
+
+**审核状态：** 本批音频尚未人工听审。此次发布仅提供数据，以下历史实验结果不代表在这批数据上的训练或评测结果。
 
 ## 技术方案
 
@@ -21,7 +45,7 @@ flowchart LR
 
 **两阶段双模块 LoRA 方案（待实施）。** 两阶段均更新 Thinker 和 Talker 的 LoRA，基础权重、语音编码及输入投影、语音 tokenizer 与波形解码模块冻结。第一阶段使用标准粤语口语文字及配音，以文字与语音 token 交叉熵联合训练；第二阶段用第一阶段模型在训练集生成并审核的新回答及配音进行自对齐，以语音损失沿可微隐藏表示路径更新两组 LoRA。外部 TTS 仅离线制作监督，测试时模型自身生成文字和语音。具体注入层和超参数在实施时核对。[完整技术方案](docs/技术方案.md) · [已有模型与加载说明](models/README.md)
 
-**本次方案文件。** [Word](docs/粤语AI语音导诊方案.docx) · [PPT](docs/粤语AI语音导诊方案.pptx)。本次更新为方案说明；既有数据内容、结构与训练/验证/测试划分保持不变，以下历史实验不代表新两阶段方案的结果。
+**2026-11-25 方案文件。** [Word](docs/粤语AI语音导诊方案.docx) · [PPT](docs/粤语AI语音导诊方案.pptx)。该次更新为方案说明；以下历史实验不代表新两阶段方案的结果。
 
 | 对照模型 | 训练方式 |
 | --- | --- |
@@ -47,7 +71,7 @@ C、D 匹配新增优化步数、有效批大小和学习率计划，记录实�
 ## 下一步
 
 - 逐条复核本轮推荐理由和 56 份输出语音，检查粤语发音、可懂度及文字与语音的一致性。
-- 继续清洗和复核粤语导诊数据，补充辅助检查科、营养保健科及用于转人工判断的急诊样本。
+- 继续复核已发布科室数据与配音，补齐其余科室及用于转人工判断的急诊样本。
 - 目标规模约 8000 个病例样本；完成口语文字与配音审核后，按两阶段方案训练并比较 A/B/C/D。第二阶段仅复用训练病例生成派生监督，不使用验证或测试输入制作训练目标。
 
 ## 前几个版本
