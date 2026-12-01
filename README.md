@@ -1,12 +1,12 @@
 # 粤语AI语音导诊
 
-**更新时间** 2026-11-30
+**更新时间** 2026-12-01
 
 **更新人** 孟
 
-## 科室数据集下载（2026-11-30）
+## 科室数据集下载（2026-12-01）
 
-已发布 **10 个科室、5,710 条粤语导诊文字及 11,420 个 TTS 合成 WAV**，包含主诉与回复配音。[全部压缩包与校验清单](https://github.com/JocyRose/AI-CantoTriage/releases/tag/untagged-c3d40c5a7251eb704395)。
+已发布 **14 个科室、7,994 条粤语导诊样本及 15,988 个 TTS 合成 WAV**。每条样本包含一条主诉和一条导诊回复，两者各有一份配音。分两批下载：[首批十科](https://github.com/JocyRose/AI-CantoTriage/releases/tag/untagged-c3d40c5a7251eb704395) · [新增四科口语与配音修订版](https://github.com/JocyRose/AI-CantoTriage/releases/tag/cantonese-triage-four-departments-20261201)。
 
 每科 571 条，按训练集 411 条、验证集 80 条、测试集 80 条划分。每个 ZIP 包含文字、对应音频、划分映射及来源记录；附件采用英文文件名，解压后保留中文科室目录。
 
@@ -22,9 +22,13 @@
 | 中医科 | 411 | 80 | 80 | 571 | [下载 ZIP](https://github.com/JocyRose/AI-CantoTriage/releases/download/untagged-c3d40c5a7251eb704395/traditional-chinese-medicine.zip) |
 | 营养保健科 | 411 | 80 | 80 | 571 | [下载 ZIP](https://github.com/JocyRose/AI-CantoTriage/releases/download/untagged-c3d40c5a7251eb704395/nutrition-and-healthcare.zip) |
 | 整形美容科 | 411 | 80 | 80 | 571 | [下载 ZIP](https://github.com/JocyRose/AI-CantoTriage/releases/download/untagged-c3d40c5a7251eb704395/plastic-and-cosmetic-surgery.zip) |
-| **合计** | **4,110** | **800** | **800** | **5,710** | |
+| 五官科 | 411 | 80 | 80 | 571 | [下载 ZIP](https://github.com/JocyRose/AI-CantoTriage/releases/download/cantonese-triage-four-departments-20261201/ent-and-ophthalmology.zip) |
+| 妇产科 | 411 | 80 | 80 | 571 | [下载 ZIP](https://github.com/JocyRose/AI-CantoTriage/releases/download/cantonese-triage-four-departments-20261201/obstetrics-and-gynecology.zip) |
+| 心理健康科 | 411 | 80 | 80 | 571 | [下载 ZIP](https://github.com/JocyRose/AI-CantoTriage/releases/download/cantonese-triage-four-departments-20261201/mental-health.zip) |
+| 皮肤性病科 | 411 | 80 | 80 | 571 | [下载 ZIP](https://github.com/JocyRose/AI-CantoTriage/releases/download/cantonese-triage-four-departments-20261201/dermatology-and-venereology.zip) |
+| **合计** | **5,754** | **1,120** | **1,120** | **7,994** | |
 
-下载后可使用 [SHA256SUMS.txt](https://github.com/JocyRose/AI-CantoTriage/releases/download/untagged-c3d40c5a7251eb704395/SHA256SUMS.txt) 核验文件；[dataset_manifest.json](https://github.com/JocyRose/AI-CantoTriage/releases/download/untagged-c3d40c5a7251eb704395/dataset_manifest.json) 记录科室、文件映射、划分数量、音频数与哈希。上传时已核对全部 ZIP 的完整性、字节数和 SHA256。
+可按下载批次核对文件大小和 SHA256。首批十科提供[文件清单](https://github.com/JocyRose/AI-CantoTriage/releases/download/untagged-c3d40c5a7251eb704395/dataset_manifest.json)和[校验值](https://github.com/JocyRose/AI-CantoTriage/releases/download/untagged-c3d40c5a7251eb704395/SHA256SUMS.txt)，新增四科提供[文件清单](https://github.com/JocyRose/AI-CantoTriage/releases/download/cantonese-triage-four-departments-20261201/dataset_manifest.json)和[校验值](https://github.com/JocyRose/AI-CantoTriage/releases/download/cantonese-triage-four-departments-20261201/SHA256SUMS.txt)。
 
 **审核状态：** 本批音频尚未人工听审。此次发布仅提供数据，以下历史实验结果不代表在这批数据上的训练或评测结果。
 
@@ -89,7 +93,7 @@ C、D 匹配新增优化步数、有效批大小和学习率计划，记录实�
 ## 下一步
 
 - 逐条复核本轮推荐理由和 56 份输出语音，检查粤语发音、可懂度及文字与语音的一致性。
-- 继续复核已发布科室数据与配音，补齐其余科室及用于转人工判断的急诊样本。
+- 继续复核已发布的 14 科文字与配音，并补充用于转人工判断的急诊样本。
 - 目标规模约 8000 个病例样本；完成口语文字与配音审核后，按两阶段方案训练并比较 A/B/C/D。第二阶段仅复用训练病例生成派生监督，不使用验证或测试输入制作训练目标。
 
 ## 前几个版本
